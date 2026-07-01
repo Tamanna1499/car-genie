@@ -1,12 +1,7 @@
-import { Component } from '@angular/core';
+import { Component, EventEmitter, Input, OnChanges, Output, inject } from '@angular/core';
 
-interface Recommendation {
-  match: number;
-  name: string;
-  price: string;
-  tag: string;
-  reasons: string[];
-}
+import { RecommendationService } from '../services/recommendation/recommendation.service';
+import { CarRecommendation, RecommendationPreferences } from '../services/recommendation/recommendation.types';
 
 @Component({
   selector: 'app-recommendations',
@@ -15,41 +10,31 @@ interface Recommendation {
   templateUrl: './recommendations.html',
   styleUrl: './recommendations.css',
 })
-export class RecommendationsComponent {
-  protected readonly heroRecommendation: Recommendation = {
-    match: 94,
-    name: 'Hyundai Creta SX Tech',
-    price: '₹16.2L estimated',
-    tag: 'Best overall fit',
-    reasons: [
-      'Comfortable for city and family use',
-      'Strong safety and feature balance',
-      'Easy ownership with wide service reach',
-    ],
-  };
+export class RecommendationsComponent implements OnChanges {
+  @Input({ required: true }) preferences!: RecommendationPreferences;
+  @Output() startOver = new EventEmitter<void>();
 
-  protected readonly alternatives: Recommendation[] = [
-    {
-      match: 89,
-      name: 'Honda Elevate ZX',
-      price: '₹15.5L estimated',
-      tag: 'Practical alternative',
-      reasons: [
-        'Spacious cabin',
-        'Reliable ownership',
-        'Good highway manners',
-      ],
-    },
-    {
-      match: 86,
-      name: 'Maruti Grand Vitara Zeta',
-      price: '₹14.9L estimated',
-      tag: 'Value alternative',
-      reasons: [
-        'Efficient daily running',
-        'Easy maintenance',
-        'Balanced SUV package',
-      ],
-    },
-  ];
+  private readonly recommendationService = inject(RecommendationService);
+
+  protected recommendations: CarRecommendation[] = [];
+
+  ngOnChanges(): void {
+    this.recommendations = this.recommendationService.getRecommendations(this.preferences);
+  }
+
+  protected get heroRecommendation(): CarRecommendation | undefined {
+    return this.recommendations[0];
+  }
+
+  protected get alternatives(): CarRecommendation[] {
+    return this.recommendations.slice(1, 3);
+  }
+
+  protected getCarName(recommendation: CarRecommendation): string {
+    return `${recommendation.car.make} ${recommendation.car.model} ${recommendation.car.variant_tier}`;
+  }
+
+  protected restart(): void {
+    this.startOver.emit();
+  }
 }

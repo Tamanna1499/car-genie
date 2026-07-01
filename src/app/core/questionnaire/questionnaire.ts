@@ -1,4 +1,13 @@
 import { Component, EventEmitter, Output, computed, signal } from '@angular/core';
+import {
+  BudgetRange,
+  BuyerIntent,
+  BuyerPriority,
+  RecommendationPreferences,
+  UsagePattern,
+} from '../services/recommendation/recommendation.types';
+
+type QuestionKey = keyof RecommendationPreferences;
 
 interface QuestionnaireOption {
   id: string;
@@ -8,6 +17,7 @@ interface QuestionnaireOption {
 }
 
 interface QuestionnaireQuestion {
+  key: QuestionKey;
   eyebrow: string;
   title: string;
   description: string;
@@ -24,86 +34,104 @@ interface QuestionnaireQuestion {
 })
 export class QuestionnaireComponent {
   @Output() back = new EventEmitter<void>();
-  @Output() complete = new EventEmitter<void>();
+  @Output() complete = new EventEmitter<RecommendationPreferences>();
   private autoAdvanceTimer: ReturnType<typeof setTimeout> | null = null;
 
   protected readonly questions: QuestionnaireQuestion[] = [
     {
+      key: 'intent',
       eyebrow: 'Your driving life',
-      title: 'What should your car fit best?',
+      title: 'What are you looking for?',
       description: 'Choose the closest match.',
-      context: 'About your driving life',
+      context: 'About your intent',
       options: [
         {
-          id: 'city',
-          icon: '🏙️',
-          title: 'City',
-          description: 'Easy daily drives',
+          id: 'first_car',
+          icon: '🆕',
+          title: 'First car',
+          description: 'Simple ownership',
         },
         {
-          id: 'family',
+          id: 'family_car',
           icon: '👨‍👩‍👧',
-          title: 'Family',
+          title: 'Family car',
           description: 'Space and safety',
         },
         {
-          id: 'highway',
-          icon: '🛣️',
-          title: 'Highway',
-          description: 'Long-drive comfort',
+          id: 'upgrade',
+          icon: '🚗',
+          title: 'Upgrade',
+          description: 'More comfort',
         },
         {
-          id: 'first-car',
-          icon: '✨',
-          title: 'First car',
-          description: 'Simple ownership',
+          id: 'frequent_traveller',
+          icon: '🛣️',
+          title: 'Long travel',
+          description: 'Highway comfort',
         },
       ],
     },
     {
+      key: 'usage',
+      eyebrow: 'Your routine',
+      title: 'How will you use your car most?',
+      description: 'Pick the most common use.',
+      context: 'About your usage',
+      options: [
+        {
+          id: 'daily_commute',
+          icon: '🏙️',
+          title: 'City drives',
+          description: 'Daily commute',
+        },
+        {
+          id: 'family_trips',
+          icon: '👨‍👩‍👧',
+          title: 'Family trips',
+          description: 'Space and comfort',
+        },
+        {
+          id: 'long_drives',
+          icon: '🛣️',
+          title: 'Highway',
+          description: 'Long journeys',
+        },
+      ],
+    },
+    {
+      key: 'budget',
       eyebrow: 'Budget comfort',
-      title: 'What price zone feels right?',
+      title: "What's your comfortable budget?",
       description: 'A rough range is enough.',
       context: 'About your budget',
       options: [
         {
-          id: 'budget',
-          icon: '💸',
-          title: 'Value',
-          description: 'Keep it sensible',
+          id: 'under_10_lakh',
+          icon: '💰',
+          title: 'Under ₹10L',
+          description: 'Value focused',
         },
         {
-          id: 'mid',
-          icon: '⚖️',
-          title: 'Balanced',
-          description: 'Price meets comfort',
+          id: 'between_10_20_lakh',
+          icon: '⭐',
+          title: '₹10-20L',
+          description: 'Balanced range',
         },
         {
-          id: 'premium',
-          icon: '💎',
-          title: 'Premium',
-          description: 'More features',
-        },
-        {
-          id: 'flexible',
-          icon: '🧭',
-          title: 'Flexible',
-          description: 'Depends on value',
+          id: 'above_20_lakh',
+          icon: '👑',
+          title: 'Above ₹20L',
+          description: 'Premium picks',
         },
       ],
     },
     {
+      key: 'priority',
       eyebrow: 'Must-have trait',
-      title: 'What matters most every day?',
+      title: 'What matters most when choosing?',
       description: 'Pick the deal-breaker.',
       context: 'About priorities',
       options: [
-        {
-          id: 'mileage',
-          icon: '⛽',
-          title: 'Mileage',
-          description: 'Lower running cost',
-        },
         {
           id: 'safety',
           icon: '🛡️',
@@ -111,48 +139,22 @@ export class QuestionnaireComponent {
           description: 'Confidence first',
         },
         {
-          id: 'features',
-          icon: '📱',
-          title: 'Features',
-          description: 'Tech and comfort',
+          id: 'low_running_cost',
+          icon: '⛽',
+          title: 'Mileage',
+          description: 'Lower running cost',
+        },
+        {
+          id: 'comfort',
+          icon: '✨',
+          title: 'Comfort',
+          description: 'Features and space',
         },
         {
           id: 'performance',
           icon: '⚡',
           title: 'Power',
           description: 'Fun to drive',
-        },
-      ],
-    },
-    {
-      eyebrow: 'Ownership style',
-      title: 'How do you want ownership to feel?',
-      description: 'This helps shape the shortlist.',
-      context: 'About ownership',
-      options: [
-        {
-          id: 'reliable',
-          icon: '✅',
-          title: 'Reliable',
-          description: 'Low fuss',
-        },
-        {
-          id: 'easy-service',
-          icon: '🔧',
-          title: 'Easy service',
-          description: 'Wide support',
-        },
-        {
-          id: 'resale',
-          icon: '📈',
-          title: 'Resale',
-          description: 'Holds value',
-        },
-        {
-          id: 'standout',
-          icon: '🌟',
-          title: 'Standout',
-          description: 'Feels special',
         },
       ],
     },
@@ -196,7 +198,7 @@ export class QuestionnaireComponent {
     this.clearAutoAdvance();
 
     if (this.isLastQuestion()) {
-      this.complete.emit();
+      this.complete.emit(this.getPreferences());
       return;
     }
 
@@ -225,5 +227,19 @@ export class QuestionnaireComponent {
 
     clearTimeout(this.autoAdvanceTimer);
     this.autoAdvanceTimer = null;
+  }
+
+  private getPreferences(): RecommendationPreferences {
+    return {
+      intent: this.getAnswer('intent') as BuyerIntent,
+      usage: this.getAnswer('usage') as UsagePattern,
+      budget: this.getAnswer('budget') as BudgetRange,
+      priority: this.getAnswer('priority') as BuyerPriority,
+    };
+  }
+
+  private getAnswer(key: QuestionKey): string {
+    const questionIndex = this.questions.findIndex((question) => question.key === key);
+    return this.answers()[questionIndex];
   }
 }

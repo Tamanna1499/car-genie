@@ -16,7 +16,12 @@
     {{ currentQuestion().description }}
   </p>
 
-  <div class="options" role="radiogroup" aria-label="Car usage preference">
+  <div
+    class="options"
+    role="radiogroup"
+    aria-label="Car usage preference"
+    [class.options--three]="currentQuestion().options.length === 3"
+  >
     @for (option of currentQuestion().options; track option.id) {
       <button
         type="button"

@@ -84,6 +84,12 @@
   gap: 12px;
 }
 
+.options--three .option-card:last-child {
+  grid-column: 1 / -1;
+  margin: 0 auto;
+  width: 49%;
+}
+
 .option-card {
   position: relative;
   display: flex;
@@ -202,10 +208,6 @@
   box-shadow: 0 8px 20px -6px rgba(22, 163, 74, 0.55);
 }
 
-.btn-primary:not(:disabled):hover {
-  transform: translateY(-2px);
-}
-
 .btn-primary:disabled {
   opacity: 0.45;
   cursor: not-allowed;
@@ -253,6 +255,10 @@
 
   .options {
     grid-template-columns: 1fr;
+  }
+
+  .options--three .option-card:last-child {
+    width: auto;
   }
 
   .btn-primary,

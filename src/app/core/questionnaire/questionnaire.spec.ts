@@ -50,7 +50,7 @@ describe('QuestionnaireComponent', () => {
     fixture.detectChanges();
 
     expect(compiled.textContent).toContain('Question 2 of 4');
-    expect(compiled.textContent).toContain('What price zone feels right?');
+    expect(compiled.textContent).toContain('How will you use your car most?');
   });
 
   it('should auto-advance after selecting an option', async () => {
@@ -63,7 +63,7 @@ describe('QuestionnaireComponent', () => {
     fixture.detectChanges();
 
     expect(compiled.textContent).toContain('Question 2 of 4');
-    expect(compiled.textContent).toContain('What price zone feels right?');
+    expect(compiled.textContent).toContain('How will you use your car most?');
   });
 
   it('should emit complete from the final question', async () => {
@@ -87,5 +87,11 @@ describe('QuestionnaireComponent', () => {
     seeMatchesButton.click();
 
     expect(completeSpy).toHaveBeenCalledOnce();
+    expect(completeSpy).toHaveBeenCalledWith({
+      intent: 'first_car',
+      usage: 'daily_commute',
+      budget: 'under_10_lakh',
+      priority: 'safety',
+    });
   });
 });

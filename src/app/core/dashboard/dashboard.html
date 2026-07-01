@@ -5,11 +5,13 @@
   <div class="blob blob--three"></div>
 
   @if (screen() === 'recommendations') {
-    <app-recommendations></app-recommendations>
+    @if (preferences(); as selectedPreferences) {
+      <app-recommendations [preferences]="selectedPreferences" (startOver)="showLanding()"></app-recommendations>
+    }
   } @else if (screen() === 'thinking') {
     <app-ai-thinking (ready)="showRecommendations()"></app-ai-thinking>
   } @else if (screen() === 'questionnaire') {
-    <app-questionnaire (back)="showLanding()" (complete)="showThinking()"></app-questionnaire>
+    <app-questionnaire (back)="showLanding()" (complete)="showThinking($event)"></app-questionnaire>
   } @else {
     <div class="card">
       <div class="logo">

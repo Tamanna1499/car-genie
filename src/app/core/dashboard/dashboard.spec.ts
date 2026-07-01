@@ -35,7 +35,7 @@ describe('Dashboard', () => {
     fixture.detectChanges();
 
     expect(compiled.querySelector('app-questionnaire')).toBeTruthy();
-    expect(compiled.textContent).toContain('What should your car fit best?');
+    expect(compiled.textContent).toContain('What are you looking for?');
   });
 
   it('should return to the landing screen when questionnaire emits back', () => {
@@ -53,7 +53,12 @@ describe('Dashboard', () => {
   });
 
   it('should render AI thinking screen when questionnaire completes', () => {
-    component.showThinking();
+    component.showThinking({
+      intent: 'family_car',
+      usage: 'family_trips',
+      budget: 'between_10_20_lakh',
+      priority: 'safety',
+    });
     fixture.detectChanges();
 
     const compiled = fixture.nativeElement as HTMLElement;
@@ -63,12 +68,32 @@ describe('Dashboard', () => {
   });
 
   it('should render recommendations screen when AI thinking completes', () => {
+    component.preferences.set({
+      intent: 'family_car',
+      usage: 'family_trips',
+      budget: 'between_10_20_lakh',
+      priority: 'safety',
+    });
     component.showRecommendations();
     fixture.detectChanges();
 
     const compiled = fixture.nativeElement as HTMLElement;
 
     expect(compiled.querySelector('app-recommendations')).toBeTruthy();
-    expect(compiled.textContent).toContain('Hyundai Creta SX Tech');
+    expect(compiled.textContent).toContain('Best overall fit');
+  });
+
+  it('should reset preferences when returning to landing', () => {
+    component.showThinking({
+      intent: 'family_car',
+      usage: 'family_trips',
+      budget: 'between_10_20_lakh',
+      priority: 'safety',
+    });
+
+    component.showLanding();
+
+    expect(component.preferences()).toBeNull();
+    expect(component.screen()).toBe('landing');
   });
 });

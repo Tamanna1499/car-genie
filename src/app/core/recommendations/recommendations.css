@@ -103,10 +103,23 @@
   background: rgba(234, 255, 244, 0.9);
 }
 
-.hero-tag {
+.fit-pill {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+  padding: 0 12px;
+  border-radius: 999px;
   color: #6b8078;
+  background: rgba(255, 255, 255, 0.62);
+  border: 1px solid rgba(15, 81, 50, 0.12);
   font-size: 13px;
-  font-weight: 700;
+  font-weight: 800;
+}
+
+.fit-pill--best {
+  color: #168a43;
+  background: rgba(234, 255, 244, 0.95);
+  border-color: rgba(22, 163, 74, 0.24);
 }
 
 h3 {
@@ -165,6 +178,21 @@ h3 {
 
 .alternative-car h3 {
   font-size: 17px;
+}
+
+.start-over {
+  margin-top: 24px;
+  border: 0;
+  color: #6b8078;
+  background: transparent;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.start-over:hover {
+  text-decoration: underline;
 }
 
 .reason-list--compact {

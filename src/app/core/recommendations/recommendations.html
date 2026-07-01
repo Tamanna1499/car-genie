@@ -7,32 +7,34 @@
     Based on your answers, this option gives you the strongest blend of fit, comfort, safety, and ownership confidence.
   </p>
 
-  <article class="hero-car">
-    <div class="hero-topline">
-      <span class="match-pill">{{ heroRecommendation.match }}% match</span>
-      <span class="hero-tag">{{ heroRecommendation.tag }}</span>
-    </div>
+  @if (heroRecommendation; as hero) {
+    <article class="hero-car">
+      <div class="hero-topline">
+        <span class="match-pill">{{ hero.matchPercent }}% match</span>
+        <span class="fit-pill fit-pill--best">Best overall fit</span>
+      </div>
 
-    <h3>{{ heroRecommendation.name }}</h3>
-    <p class="price">{{ heroRecommendation.price }}</p>
+      <h3>{{ getCarName(hero) }}</h3>
+      <p class="price">₹{{ hero.car.price_lakh_inr }}L estimated</p>
 
-    <ul class="reason-list">
-      @for (reason of heroRecommendation.reasons; track reason) {
-        <li>{{ reason }}</li>
-      }
-    </ul>
-  </article>
+      <ul class="reason-list">
+        @for (reason of hero.reasons; track reason) {
+          <li>{{ reason }}</li>
+        }
+      </ul>
+    </article>
+  }
 
   <div class="alternatives" aria-label="Alternative recommendations">
-    @for (car of alternatives; track car.name) {
+    @for (car of alternatives; track car.car.car_id) {
       <article class="alternative-car">
         <div class="alternative-header">
-          <span class="match-pill match-pill--soft">{{ car.match }}% match</span>
-          <span class="hero-tag">{{ car.tag }}</span>
+          <span class="match-pill match-pill--soft">{{ car.matchPercent }}% match</span>
+          <span class="fit-pill">Alternative fit</span>
         </div>
 
-        <h3>{{ car.name }}</h3>
-        <p class="price">{{ car.price }}</p>
+        <h3>{{ getCarName(car) }}</h3>
+        <p class="price">₹{{ car.car.price_lakh_inr }}L estimated</p>
 
         <ul class="reason-list reason-list--compact">
           @for (reason of car.reasons; track reason) {
@@ -42,4 +44,6 @@
       </article>
     }
   </div>
+
+  <button type="button" class="start-over" (click)="restart()">Start Over</button>
 </div>

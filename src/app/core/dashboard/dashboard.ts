@@ -2,6 +2,7 @@ import { Component, signal } from '@angular/core';
 import { AiThinkingComponent } from '../ai-thinking/ai-thinking';
 import { QuestionnaireComponent } from '../questionnaire/questionnaire';
 import { RecommendationsComponent } from '../recommendations/recommendations';
+import { RecommendationPreferences } from '../services/recommendation/recommendation.types';
 
 type DashboardScreen = 'landing' | 'questionnaire' | 'thinking' | 'recommendations';
 
@@ -14,6 +15,7 @@ type DashboardScreen = 'landing' | 'questionnaire' | 'thinking' | 'recommendatio
 })
 export class Dashboard {
   screen = signal<DashboardScreen>('landing');
+  preferences = signal<RecommendationPreferences | null>(null);
   isHovering = signal(false);
 
   startQuestionnaire(): void {
@@ -22,10 +24,12 @@ export class Dashboard {
 
   showLanding(): void {
     this.screen.set('landing');
+    this.preferences.set(null);
     this.isHovering.set(false);
   }
 
-  showThinking(): void {
+  showThinking(preferences: RecommendationPreferences): void {
+    this.preferences.set(preferences);
     this.screen.set('thinking');
   }
 
