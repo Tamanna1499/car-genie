@@ -1,0 +1,70 @@
+<div class="thinking-card">
+  <p class="eyebrow">CarGenie is thinking</p>
+
+  <h2 class="thinking-title">
+    @for (msg of [headline()]; track msg) {
+      <span class="thinking-title-text">{{ msg }}</span>
+    }
+  </h2>
+
+  <p class="thinking-copy">
+    We're turning your answers into a practical shortlist — sit tight for a few seconds.
+  </p>
+
+  <div class="route" role="list" aria-label="Recommendation progress">
+    <span class="route-track" aria-hidden="true"></span>
+    <span class="route-fill" aria-hidden="true" [style.height.%]="fillPercent()"></span>
+
+    <span
+      class="route-car"
+      aria-hidden="true"
+      [style.top.%]="fillPercent()"
+      [class.route-car--arrived]="isReady()"
+    >
+      @if (isReady()) {
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none">
+          <path d="M5 12.5l4.5 4.5L19 7" stroke="white" stroke-width="2.8"
+                stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      } @else {
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+          <path d="M4.5 16.5v-2.4c0-.4.13-.78.4-1.08l1.63-1.9c.2-.24.36-.53.46-.83l.6-1.8a2 2 0 0 1 1.9-1.39h4.98a2 2 0 0 1 1.9 1.4l.6 1.8c.1.29.26.58.46.82l1.63 1.9c.27.3.4.68.4 1.08v2.4a1 1 0 0 1-1 1h-1a1 1 0 0 1-1-1v-.5h-9v.5a1 1 0 0 1-1 1h-1a1 1 0 0 1-1-1Z"
+                fill="white"/>
+          <circle cx="8" cy="16" r="1.1" fill="#16a34a"/>
+          <circle cx="16" cy="16" r="1.1" fill="#16a34a"/>
+        </svg>
+      }
+    </span>
+
+    @for (stage of stages; track stage; let i = $index) {
+      <div
+        class="route-checkpoint"
+        role="listitem"
+        [style.top.%]="(i / (stages.length - 1)) * 100"
+        [class.route-checkpoint--active]="i === completedCount() && !isReady()"
+        [class.route-checkpoint--done]="i < completedCount() || isReady()"
+      >
+        <span class="checkpoint-marker">
+          @if (i < completedCount() || isReady()) {
+            <svg width="10" height="10" viewBox="0 0 24 24" fill="none">
+              <path d="M5 12.5l4.5 4.5L19 7" stroke="white" stroke-width="3.4"
+                    stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          } @else if (i === stages.length - 1) {
+            <svg width="10" height="10" viewBox="0 0 24 24" fill="none">
+              <path d="M6 3v18M6 4h11l-2.5 3L17 10H6" stroke="currentColor" stroke-width="1.6"
+                    stroke-linejoin="round" stroke-linecap="round"/>
+            </svg>
+          }
+        </span>
+        <span class="checkpoint-label">{{ stage }}</span>
+      </div>
+    }
+  </div>
+
+  <div class="thinking-footer">
+    <span class="status-pill" [class.status-pill--ready]="isReady()">
+      {{ isReady() ? 'Recommendations ready' : 'Analyzing your choices' }}
+    </span>
+  </div>
+</div>

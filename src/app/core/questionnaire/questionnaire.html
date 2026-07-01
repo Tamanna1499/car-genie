@@ -1,0 +1,49 @@
+<div class="question-card">
+  <div class="progress-header">
+    <span class="step-label">Question {{ currentQuestionNumber() }} of {{ questionCount }}</span>
+    <span class="step-context">{{ currentQuestion().context }}</span>
+  </div>
+
+  <div class="progress-track" aria-hidden="true">
+    <div class="progress-fill" [style.width]="progressWidth()"></div>
+  </div>
+
+  <p class="eyebrow">{{ currentQuestion().eyebrow }}</p>
+
+  <h2 class="question-title">{{ currentQuestion().title }}</h2>
+
+  <p class="question-copy">
+    {{ currentQuestion().description }}
+  </p>
+
+  <div class="options" role="radiogroup" aria-label="Car usage preference">
+    @for (option of currentQuestion().options; track option.id) {
+      <button
+        type="button"
+        class="option-card"
+        role="radio"
+        [attr.aria-checked]="selectedOptionId() === option.id"
+        [class.option-card--selected]="selectedOptionId() === option.id"
+        (click)="selectOption(option.id)"
+      >
+        <span class="option-icon" aria-hidden="true">{{ option.icon }}</span>
+        <span class="option-copy">
+          <span class="option-title">{{ option.title }}</span>
+          <span class="option-description">{{ option.description }}</span>
+        </span>
+        <span class="option-check" aria-hidden="true">✓</span>
+      </button>
+    }
+  </div>
+
+  <div class="question-actions">
+    <button type="button" class="btn-ghost" (click)="goBack()">
+      <span class="arrow">←</span>
+      <span>Back</span>
+    </button>
+    <button type="button" class="btn-primary" [disabled]="!canContinue()" (click)="continue()">
+      <span>{{ isLastQuestion() ? 'See matches' : 'Continue' }}</span>
+      <span class="arrow">→</span>
+    </button>
+  </div>
+</div>

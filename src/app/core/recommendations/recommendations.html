@@ -1,0 +1,45 @@
+<div class="recommendations-card">
+  <p class="eyebrow">Your CarGenie shortlist</p>
+
+  <h2 class="recommendations-title">Start with this one.</h2>
+
+  <p class="recommendations-copy">
+    Based on your answers, this option gives you the strongest blend of fit, comfort, safety, and ownership confidence.
+  </p>
+
+  <article class="hero-car">
+    <div class="hero-topline">
+      <span class="match-pill">{{ heroRecommendation.match }}% match</span>
+      <span class="hero-tag">{{ heroRecommendation.tag }}</span>
+    </div>
+
+    <h3>{{ heroRecommendation.name }}</h3>
+    <p class="price">{{ heroRecommendation.price }}</p>
+
+    <ul class="reason-list">
+      @for (reason of heroRecommendation.reasons; track reason) {
+        <li>{{ reason }}</li>
+      }
+    </ul>
+  </article>
+
+  <div class="alternatives" aria-label="Alternative recommendations">
+    @for (car of alternatives; track car.name) {
+      <article class="alternative-car">
+        <div class="alternative-header">
+          <span class="match-pill match-pill--soft">{{ car.match }}% match</span>
+          <span class="hero-tag">{{ car.tag }}</span>
+        </div>
+
+        <h3>{{ car.name }}</h3>
+        <p class="price">{{ car.price }}</p>
+
+        <ul class="reason-list reason-list--compact">
+          @for (reason of car.reasons; track reason) {
+            <li>{{ reason }}</li>
+          }
+        </ul>
+      </article>
+    }
+  </div>
+</div>

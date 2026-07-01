@@ -1,0 +1,66 @@
+<section class="stage">
+  <!-- ambient gradient blobs -->
+  <div class="blob blob--one"></div>
+  <div class="blob blob--two"></div>
+  <div class="blob blob--three"></div>
+
+  @if (screen() === 'recommendations') {
+    <app-recommendations></app-recommendations>
+  } @else if (screen() === 'thinking') {
+    <app-ai-thinking (ready)="showRecommendations()"></app-ai-thinking>
+  } @else if (screen() === 'questionnaire') {
+    <app-questionnaire (back)="showLanding()" (complete)="showThinking()"></app-questionnaire>
+  } @else {
+    <div class="card">
+      <div class="logo">
+        <span class="logo-badge">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none">
+            <path d="M4.5 16.5v-2.4c0-.4.13-.78.4-1.08l1.63-1.9c.2-.24.36-.53.46-.83l.6-1.8a2 2 0 0 1 1.9-1.39h4.98a2 2 0 0 1 1.9 1.4l.6 1.8c.1.29.26.58.46.82l1.63 1.9c.27.3.4.68.4 1.08v2.4a1 1 0 0 1-1 1h-1a1 1 0 0 1-1-1v-.5h-9v.5a1 1 0 0 1-1 1h-1a1 1 0 0 1-1-1Z"
+                  fill="currentColor" opacity="0.16"/>
+            <path d="M4.5 16.5v-2.4c0-.4.13-.78.4-1.08l1.63-1.9c.2-.24.36-.53.46-.83l.6-1.8a2 2 0 0 1 1.9-1.39h4.98a2 2 0 0 1 1.9 1.4l.6 1.8c.1.29.26.58.46.82l1.63 1.9c.27.3.4.68.4 1.08v2.4a1 1 0 0 1-1 1h-1a1 1 0 0 1-1-1v-.5h-9v.5a1 1 0 0 1-1 1h-1a1 1 0 0 1-1-1Z"
+                  stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+            <circle cx="8" cy="16" r="1.15" fill="currentColor"/>
+            <circle cx="16" cy="16" r="1.15" fill="currentColor"/>
+            <path d="M6.7 10.2h10.6" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span class="logo-word">CarGenie</span>
+      </div>
+
+      <p class="eyebrow">Car research, made simple</p>
+
+      <h1 class="headline">
+        Find the car that<br />fits your life.
+      </h1>
+
+      <p class="subcopy">
+        Answer a few honest questions. CarGenie reads between the lines
+        of your budget, commute, and family plans to shortlist cars
+        that actually make sense &mdash; no jargon, no sales pitch.
+      </p>
+
+      <div class="actions">
+        <button
+          type="button"
+          class="btn-primary"
+          (click)="startQuestionnaire()"
+          (mouseenter)="isHovering.set(true)"
+          (mouseleave)="isHovering.set(false)"
+        >
+          <span>Start your journey</span>
+          <span class="arrow" [class.arrow--nudge]="isHovering()">&rarr;</span>
+        </button>
+
+        <!-- <button class="btn-ghost">See how it works</button> -->
+      </div>
+
+      <div class="trust-row">
+        <span>4-question quiz</span>
+        <span class="dot">&bull;</span>
+        <span>Under 2 minutes</span>
+        <span class="dot">&bull;</span>
+        <span>No sign-up required</span>
+      </div>
+    </div>
+  }
+</section>

@@ -1,0 +1,204 @@
+:host {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: 100%;
+  max-width: 720px;
+}
+
+.recommendations-card {
+  padding: 44px 42px;
+  border-radius: 28px;
+  text-align: center;
+  background: rgba(255, 255, 255, 0.55);
+  backdrop-filter: blur(22px) saturate(160%);
+  -webkit-backdrop-filter: blur(22px) saturate(160%);
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  box-shadow:
+    0 20px 60px -15px rgba(15, 81, 50, 0.18),
+    0 2px 8px rgba(15, 81, 50, 0.06),
+    inset 0 1px 0 rgba(255, 255, 255, 0.8);
+  animation: rise 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.eyebrow {
+  margin: 0 0 14px;
+  color: #2f9e63;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.recommendations-title {
+  margin: 0 auto 14px;
+  color: #0b1f17;
+  font-family: 'Sora', 'Inter', sans-serif;
+  font-size: clamp(30px, 4.6vw, 44px);
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+}
+
+.recommendations-copy {
+  max-width: 520px;
+  margin: 0 auto 26px;
+  color: #55685f;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.hero-car,
+.alternative-car {
+  text-align: left;
+  border: 1px solid rgba(15, 81, 50, 0.12);
+  background: rgba(255, 255, 255, 0.48);
+}
+
+.hero-car {
+  position: relative;
+  overflow: hidden;
+  padding: 24px;
+  border-radius: 24px;
+  border-color: rgba(22, 163, 74, 0.42);
+  background:
+    radial-gradient(circle at 14% 12%, rgba(34, 197, 94, 0.16), transparent 34%),
+    linear-gradient(145deg, rgba(234, 255, 244, 0.98), rgba(255, 255, 255, 0.68));
+  box-shadow:
+    0 18px 44px -28px rgba(15, 81, 50, 0.48),
+    0 0 0 4px rgba(34, 197, 94, 0.08);
+}
+
+.hero-car::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  height: 4px;
+  background: linear-gradient(90deg, #22c55e, #16a34a);
+}
+
+.hero-topline,
+.alternative-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.match-pill {
+  display: inline-flex;
+  align-items: center;
+  min-height: 34px;
+  padding: 0 14px;
+  border-radius: 999px;
+  color: #ffffff;
+  background: linear-gradient(135deg, #22c55e 0%, #16a34a 100%);
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.match-pill--soft {
+  color: #2f9e63;
+  background: rgba(234, 255, 244, 0.9);
+}
+
+.hero-tag {
+  color: #6b8078;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+h3 {
+  margin: 0;
+  color: #0b1f17;
+  font-family: 'Sora', 'Inter', sans-serif;
+  font-size: 22px;
+  line-height: 1.2;
+}
+
+.price {
+  margin: 8px 0 18px;
+  color: #2f9e63;
+  font-size: 15px;
+  font-weight: 800;
+}
+
+.reason-list {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: #55685f;
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+.reason-list li {
+  position: relative;
+  padding-left: 22px;
+}
+
+.reason-list li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.45em;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #16a34a;
+}
+
+.alternatives {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 14px;
+}
+
+.alternative-car {
+  padding: 18px;
+  border-radius: 22px;
+}
+
+.alternative-car h3 {
+  font-size: 17px;
+}
+
+.reason-list--compact {
+  gap: 8px;
+  font-size: 13px;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.98);
+  }
+}
+
+@media (max-width: 720px) {
+  :host {
+    max-width: 560px;
+  }
+
+  .recommendations-card {
+    padding: 36px 22px;
+  }
+
+  .alternatives,
+  .hero-topline,
+  .alternative-header {
+    grid-template-columns: 1fr;
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .recommendations-card {
+    animation: none;
+  }
+}
